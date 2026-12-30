@@ -1,33 +1,99 @@
+import type { ShapeName } from "@/lib/shapes";
+
+const email = "ujjwalppokharel@gmail.com";
+
 export const profile = {
   name: "Ujjwal Pokharel",
   title: "Software Engineer",
   pitch:
-    "Software Engineer with 4+ years of experience building scalable full-stack applications using React, Next.js, NestJS, TypeScript and PostgreSQL. Interested in AI Engineering and Intelligent Systems.",
-
+    "I build full-stack web applications end to end, from React and Next.js interfaces to NestJS and PostgreSQL behind them. 4+ years in, now moving into AI engineering.",
   github: "https://github.com/ujjwalpokharel",
-
   linkedin: "https://www.linkedin.com/in/ujjwal-pokharel-7b3169213/",
-
-  email: "ujjwalppokharel@gmail.com",
+  email,
+  /** Opens a new Gmail message. Use `mailto:${email}` for the visitor's own mail app. */
+  emailLink: `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`,
 };
 
-export const nav = ["About", "Experience", "Projects", "Education", "Skills"];
+export const nav = ["Work", "Experience", "About", "Skills", "Contact"];
 
-export const about = [
-  "I'm a Software Engineer with 4+ years of experience in web development. I build scalable applications with React, Next.js and TypeScript on the frontend, and NestJS and PostgreSQL on the backend.",
+type Step = { title: string; body: string; shape: ShapeName };
 
-  "Today I work as a Software Engineer at Care Kernel, a platform for the NDIS (National Disability Insurance Scheme), where I develop features, fix bugs and support the product end to end. I also led CareTorter, a medical documentation system that turns doctor-patient conversations into structured documents.",
+export const caseStudy: {
+  title: string;
+  role: string;
+  body: string;
+  steps: Step[];
+  stack: string[];
+} = {
+  title: "CareTorter",
+  role: "Project lead",
+  body: "A medical documentation system that turns doctor-patient conversations into structured documents, then takes them through review and approval.",
+  steps: [
+    {
+      title: "Record",
+      body: "It starts with a conversation. The system records what the doctor and the patient say.",
+      shape: "voice",
+    },
+    {
+      title: "Structure",
+      body: "The recording is converted into a structured medical document.",
+      shape: "document",
+    },
+    {
+      title: "Review",
+      body: "QA and Scribe are separate roles, and the review workflow is built around what each one does.",
+      shape: "review",
+    },
+    {
+      title: "Approve",
+      body: "The document finishes with approval, inside the same role-based workflow.",
+      shape: "approved",
+    },
+  ],
+  stack: ["Next.js", "NestJS", "PostgreSQL", "TypeScript"],
+};
 
-  "Before that, I spent two years at Channakya Software as a Frontend Developer, building HR and task management systems, running code reviews and mentoring junior developers. I'm currently pursuing a Master's degree in Informatics and Intelligent Systems Engineering at Tribhuvan University. Outside of work, I enjoy football, cricket, table soccer and table tennis.",
+export const projects: (Step & { stack: string[] })[] = [
+  {
+    title: "Care Kernel",
+    body: "A full-stack platform for providers in Australia's National Disability Insurance Scheme (NDIS). I ship features, enhancements and fixes across the React frontend and the NestJS and PostgreSQL backend.",
+    stack: ["React", "Next.js", "Ant Design", "NestJS", "Sequelize"],
+    shape: "kernel",
+  },
+  {
+    title: "Human Resources Management System",
+    body: "A responsive HR interface built with Tailwind CSS, localized with i18next, and kept consistent with ESLint and Prettier standards.",
+    stack: ["React", "TypeScript", "Tailwind", "i18next"],
+    shape: "people",
+  },
+  {
+    title: "Task Management System",
+    body: "An adaptable, fast-loading task management interface with role-based security for reliable user authentication.",
+    stack: ["React", "TypeScript", "REST API", "Nx"],
+    shape: "board",
+  },
 ];
 
-export const experience = [
+export const experience: {
+  date: string;
+  title: string;
+  company: string;
+  place: string;
+  points: string[];
+  stack: string[];
+  shape: ShapeName;
+}[] = [
   {
-    date: "Sep 2024 — Present",
-    title: "Software Engineer · Care Kernel",
+    date: "Sep 2024 to present",
+    title: "Software Engineer",
+    company: "Care Kernel",
     place: "North Sydney, Australia",
-    body: "Full stack developer on the NDIS system: new features and enhancements, bug fixes and ongoing support, using React, Next.js and Ant Design on the frontend and NestJS, PostgreSQL and Sequelize on the backend. Project lead for CareTorter, a medical documentation system with QA and Scribe review roles.",
-    tags: [
+    points: [
+      "Work across the whole NDIS system: interface, API and database.",
+      "Build new features and enhancements, fix bugs and support the product.",
+      "Led CareTorter, a medical documentation system with QA and Scribe review roles.",
+    ],
+    stack: [
       "React",
       "Next.js",
       "Ant Design",
@@ -36,65 +102,50 @@ export const experience = [
       "Sequelize",
       "TypeScript",
     ],
+    shape: "stack",
   },
   {
-    date: "Aug 2022 — May 2024",
-    title: "Frontend Developer · Channakya Software",
+    date: "Aug 2022 to May 2024",
+    title: "Frontend Developer",
+    company: "Channakya Software",
     place: "Sinamangal, Kathmandu",
-    body: "Built responsive interfaces for an HR management system and a task management system with Tailwind CSS, i18next localization and role-based security. Led code reviews, mentored junior developers and improved component reusability and performance.",
-    tags: ["React", "TypeScript", "REST API", "Tailwind", "Nx", "i18next"],
+    points: [
+      "Built responsive interfaces for HR and task management systems, with localization and role-based security.",
+      "Led code reviews and mentored junior developers.",
+      "Improved component reusability and performance.",
+    ],
+    stack: ["React", "TypeScript", "REST API", "Tailwind", "Nx", "i18next"],
+    shape: "interface",
   },
 ];
 
-export const projects = [
-  {
-    title: "Care Kernel (NDIS System)",
-    body: "Full stack platform for NDIS providers. I ship features, enhancements and fixes across the React frontend and the NestJS and PostgreSQL backend.",
-    tags: ["React", "Next.js", "Ant Design", "NestJS", "Sequelize"],
-  },
-  {
-    title: "CareTorter",
-    body: "Medical documentation system that records doctor-patient conversations and converts them into structured documents, with a role-based review and approval workflow for QA and Scribe roles. I led the project.",
-    tags: ["Next.js", "NestJS", "PostgreSQL", "TypeScript"],
-  },
-  {
-    title: "Human Resources Management System",
-    body: "Responsive HR interface built with Tailwind CSS, with ESLint and Prettier standards and i18next localization.",
-    tags: ["React", "TypeScript", "Tailwind", "i18next"],
-  },
-  {
-    title: "Task Management System",
-    body: "Adaptable, fast-loading task management UI with role-based security for reliable user authentication.",
-    tags: ["React", "TypeScript", "REST API", "Nx"],
-  },
+export const about = [
+  "I started in electronics and communication engineering, then moved into software. Today I work on Care Kernel, a platform for Australia's NDIS, where I develop features, fix bugs and support the product end to end.",
+  "Alongside work, I'm doing a Master's in Informatics and Intelligent Systems Engineering at Tribhuvan University.",
+  "Away from the keyboard it's football, cricket, table soccer and table tennis.",
 ];
 
 export const education = [
   {
-    date: "May 2026 — Present",
-    title:
-      "M.Sc. Informatics and Intelligent Systems Engineering · Thapathali Campus, IOE, Tribhuvan University",
-    place: "Kathmandu, Nepal",
+    date: "May 2026 to present",
+    title: "M.Sc. Informatics and Intelligent Systems Engineering",
+    place: "Thapathali Campus, IOE, Tribhuvan University, Kathmandu",
   },
   {
-    date: "Nov 2017 — Apr 2022",
-    title:
-      "B.E. Electronics and Communication Engineering · Pulchowk Campus, IOE, Tribhuvan University",
-    place: "Lalitpur, Nepal",
+    date: "Nov 2017 to Apr 2022",
+    title: "B.E. Electronics and Communication Engineering",
+    place: "Pulchowk Campus, IOE, Tribhuvan University, Lalitpur",
   },
 ];
 
 export const skills = [
-  {
-    group: "Languages",
-    items: ["JavaScript", "TypeScript"],
-  },
+  { group: "Languages", items: ["JavaScript", "TypeScript"] },
   {
     group: "Frontend",
-    items: ["HTML5", "CSS", "Tailwind", "React", "Ant Design", "Next.js", "Nx"],
+    items: ["React", "Next.js", "Tailwind", "Ant Design", "Nx", "HTML5", "CSS"],
   },
   {
-    group: "Backend & Database",
+    group: "Backend and database",
     items: [
       "NestJS",
       "PostgreSQL",
@@ -104,11 +155,11 @@ export const skills = [
     ],
   },
   {
-    group: "Cloud & DevOps",
+    group: "Cloud and DevOps",
     items: ["AWS SDK", "CI/CD basics", "Git & GitHub"],
   },
   {
     group: "Tools",
-    items: ["Trello", "Jira", "Slack", "MS Teams", "Figma", "MS Office"],
+    items: ["Figma", "Jira", "Trello", "Slack", "MS Teams", "MS Office"],
   },
 ];

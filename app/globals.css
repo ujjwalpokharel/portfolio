@@ -2,5 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  :focus-visible {
+    outline: 3px solid theme("colors.signal.deep");
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-[110rem] px-5 md:px-10 lg:px-16;
+  }
+  .display {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .section-title {
+    @apply text-[clamp(2.5rem,6vw,6.5rem)] leading-[0.95];
+  }
+  .prose-text {
+    @apply max-w-[34rem] text-lg text-muted;
+    text-wrap: pretty;
+  }
+  /* One beat of the scroll story */
+  .step {
+    @apply pb-24 pt-8 lg:flex lg:min-h-[92vh] lg:flex-col lg:justify-center lg:py-16;
+  }
+  .button {
+    @apply inline-flex min-h-12 items-center rounded-[3px] bg-signal-deep px-6 font-semibold text-white transition-colors duration-200 hover:bg-ink;
+  }
+  .link {
+    @apply inline-flex min-h-12 items-center font-semibold underline decoration-signal decoration-2 underline-offset-[6px] transition-colors duration-200 hover:text-signal-deep;
+  }
+  .nav-link {
+    @apply flex min-h-11 items-center text-muted transition-colors duration-200 hover:text-ink;
+  }
+  .nav-link[aria-current] {
+    @apply font-semibold text-signal-deep;
+  }
+}
+
+/* Still images stand in for the 3D only when WebGL is missing */
+.no-webgl .stage {
+  background: var(--still) center / contain no-repeat;
+}
+.no-webgl [data-shape="wave"] .stage,
+.no-webgl [data-shape="line"] .stage {
+  background-size: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

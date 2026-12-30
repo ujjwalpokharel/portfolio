@@ -1,9 +1,14 @@
-
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const archivo = Archivo({
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["wdth"],
+});
+
+export const viewport: Viewport = { themeColor: "#e3e8ed" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ujjwalpokharel.com.np"),
@@ -79,7 +84,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.className} bg-slate-900 leading-relaxed text-slate-400 antialiased selection:bg-teal-300/70 selection:text-teal-900`}
+        className={`${archivo.className} bg-ground leading-relaxed text-ink antialiased selection:bg-signal-deep selection:text-white`}
       >
         {children}
       </body>
